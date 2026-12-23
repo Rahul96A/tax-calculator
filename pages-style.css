@@ -1,0 +1,371 @@
+:root {
+  --paper: #F5F1E8;
+  --paper-2: #FBF9F3;
+  --ink: #1C3A2E;
+  --ink-soft: #3E5A4D;
+  --line: #DAD2BF;
+  --fed: #C77D3A;
+  --state: #7B9E6B;
+  --fica: #B0A177;
+  --accent: #C0523B;
+  --shadow: rgba(28, 58, 46, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+/* Faint ruled paper only behind the hero, and very subtle */
+.hero {
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -1rem -100vw;
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--line) 55%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 100% 2.4rem;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, black 55%, transparent 90%);
+  -webkit-mask-image: linear-gradient(90deg, black 55%, transparent 90%);
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ---- Masthead ---- */
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.mark {
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+.wordmark {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+.tagline {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ---- Hero ---- */
+.hero {
+  padding: 3rem 0 2.5rem;
+  max-width: 40ch;
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.hero .accent {
+  color: var(--accent);
+}
+.lede {
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+/* ---- Calculator layout ---- */
+.calc {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 780px) {
+  .calc {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--shadow), 0 8px 24px -18px var(--shadow);
+}
+.inputs {
+  padding: 1.5rem;
+  position: sticky;
+  top: 1.5rem;
+}
+@media (max-width: 780px) {
+  .inputs {
+    position: static;
+  }
+}
+
+.field {
+  margin-bottom: 1.15rem;
+}
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin-bottom: 0.4rem;
+}
+.field .hint {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--fica);
+  font-size: 0.78rem;
+}
+
+input,
+select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.05rem;
+  padding: 0 0.75rem;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(28, 58, 46, 0.12);
+}
+
+.money {
+  position: relative;
+}
+.money .prefix {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  pointer-events: none;
+}
+.money input {
+  padding-left: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.share {
+  width: 100%;
+  height: 44px;
+  margin-top: 0.5rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+.share:hover {
+  opacity: 0.9;
+}
+.share:active {
+  transform: scale(0.99);
+}
+
+/* ---- Results ---- */
+.results {
+  padding: 1.75rem;
+}
+.headline {
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.eyebrow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.takehome {
+  display: block;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  margin-top: 0.15rem;
+}
+.cadence {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.cadence .dot {
+  margin: 0 0.5rem;
+  color: var(--line);
+}
+
+/* ---- Donut ---- */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.donut {
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+}
+.seg {
+  transition: stroke-dasharray 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-dashoffset 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.donut-pct {
+  font-size: 1.6rem;
+  font-weight: 700;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.donut-sub {
+  font-size: 0.7rem;
+  fill: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.legend {
+  list-style: none;
+  flex: 1;
+  min-width: 180px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.legend li:last-child {
+  border-bottom: none;
+}
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.legend-label {
+  flex: 1;
+  color: var(--ink-soft);
+}
+.legend-val {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Stats grid ---- */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.stats > div {
+  background: var(--paper-2);
+  padding: 0.9rem 1rem;
+}
+.stats dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.stats dd {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: 0.1rem 0;
+}
+.stats .marg {
+  font-size: 0.8rem;
+  color: var(--fica);
+}
+.stats .total {
+  background: var(--ink);
+}
+.stats .total dt,
+.stats .total dd,
+.stats .total .marg {
+  color: var(--paper);
+}
+.stats .total .marg {
+  opacity: 0.7;
+}
+
+/* ---- Footer ---- */
+.foot {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.foot p {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg {
+    transition: none;
+  }
+}
